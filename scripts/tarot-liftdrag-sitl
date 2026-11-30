@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eu
+cd "$HOME/ardupilot"
+run_dir="$HOME/sitl-runs/tarot-liftdrag"
+mkdir -p "$run_dir"
+exec ./Tools/autotest/sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
+  --use-dir "$run_dir" \
+  --add-param-file "$HOME/ardupilot/Tools/autotest/default_params/copter.parm" \
+  --add-param-file "$HOME/ardupilot_gazebo/config/tarot-octax.parm" \
+  --console --map "$@"

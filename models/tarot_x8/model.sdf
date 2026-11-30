@@ -1,0 +1,501 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="tarot_x8">
+    <link name="base_link">
+      <inertial>
+        <pose>0.00218771 -0.00058638 -0.07702511 0 0 0</pose>
+        <mass>9.43600775</mass>
+        <inertia>
+          <ixx>0.96249126</ixx>
+          <iyy>0.95556277</iyy>
+          <izz>1.56619907</izz>
+          <ixy>-0.00038173</ixy>
+          <ixz>-0.00120055</ixz>
+          <iyz>0.00018461</iyz>
+        </inertia>
+      </inertial>
+      <visual name="battery_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/battery.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 0.8 0.015 1</ambient>
+          <diffuse>1 0.8 0.015 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="carbon_fiber_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/carbon_fiber.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.32 0.32 0.32 1</ambient>
+          <diffuse>0.32 0.32 0.32 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="rest_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/rest.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.045 0.045 0.045 1</ambient>
+          <diffuse>0.045 0.045 0.045 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="tarot_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/tarot.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.85 0.025 0.025 1</ambient>
+          <diffuse>0.85 0.025 0.025 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <collision name="left_skid">
+        <pose>0.0006849 0.2571 -0.5571675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>.4543 .02 .02</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="right_skid">
+        <pose>0.0006849 -0.2598 -0.5571675 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>.4543 .02 .02</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="imu_sensor" type="imu">
+        <gz_frame_id>base_link</gz_frame_id>
+        <pose degrees="true">0 0 0 180 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>1000.0</update_rate>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose>0.5309 -0.2361 0.0318 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_cw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_cw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.82 0.06 1</ambient>
+          <diffuse>0.025 0.82 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose>-0.5552 0.2288 0.0316 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_cw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_cw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.82 0.06 1</ambient>
+          <diffuse>0.025 0.82 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <child>rotor_1</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose>0.2308 -0.5571 0.0317 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>-0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_ccw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_ccw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.18 0.95 1</ambient>
+          <diffuse>0.025 0.18 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <child>rotor_2</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose>-0.5552 -0.2316 0.0316 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>-0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_ccw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_ccw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.18 0.95 1</ambient>
+          <diffuse>0.025 0.18 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <child>rotor_3</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_4">
+      <pose>0.5563 0.2288 0.0318 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>-0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_ccw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_ccw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.18 0.95 1</ambient>
+          <diffuse>0.025 0.18 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_4_joint" type="revolute">
+      <child>rotor_4</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_5">
+      <pose>-0.2296 0.5544 0.0316 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>-0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_ccw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_ccw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.18 0.95 1</ambient>
+          <diffuse>0.025 0.18 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_5_joint" type="revolute">
+      <child>rotor_5</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_6">
+      <pose>0.2308 0.5544 0.0317 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_cw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_cw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.82 0.06 1</ambient>
+          <diffuse>0.025 0.82 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_6_joint" type="revolute">
+      <child>rotor_6</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_7">
+      <pose>-0.2296 -0.5571 0.0316 0 0 0</pose>
+      <inertial>
+        <pose>0 0 -0.00151847 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.00000218</ixx>
+          <ixy>0.00001377</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00026362</iyy>
+          <iyz>0</iyz>
+          <izz>0.00026554</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.1</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="prop_cw_visual">
+        <geometry>
+          <mesh>
+            <uri>model://tarot_x8/meshes/prop_cw.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.82 0.06 1</ambient>
+          <diffuse>0.025 0.82 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_7_joint" type="revolute">
+      <child>rotor_7</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <damping>0.004</damping>
+        </dynamics>
+      </axis>
+    </joint>
+  </model>
+</sdf>
